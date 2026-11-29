@@ -300,7 +300,10 @@ function renderDiscPanel(d) {
     </div>`;
 
   const faltasHtml = renderFaltasSection(d);
-  const conteudoHtml = sectionsHtml || `<div class="agenda-empty">Sem conteúdo/checklist cadastrado ainda para esta disciplina.</div>`;
+  const tmplD = TEMPLATE_DISCIPLINES.find(t => t.id === d.id);
+  const bankSubjects = (tmplD && tmplD.bankSubjects) || [];
+  const bankBox = bankSubjects.length ? `<div class="qbank-box">📝 <b>Banco de Questões:</b> ${bankSubjects.map(sub => `<a href="${questionBankLink(sub)}" target="_blank" rel="noopener">${QUESTION_BANK_NAMES[sub] || sub} ↗</a>`).join(' · ')}<span class="qbank-hint">Os tópicos com "📝 Questões" abrem direto no tema.</span></div>` : '';
+  const conteudoHtml = sectionsHtml ? bankBox + sectionsHtml : `<div class="agenda-empty">Sem conteúdo/checklist cadastrado ainda para esta disciplina.</div>`;
 
   const bodyBySubTab = { notas: notasHtml, cronograma: cronogramaHtml, faltas: faltasHtml, conteudo: conteudoHtml };
 
@@ -337,12 +340,19 @@ function renderSection(d, s, si) {
   const { score, max } = getDiscProgress({ sections: [s] });
   const pct = max ? Math.round((score / max) * 100) : 0;
 
+  // As seções salvas seguem a ordem do template (mergeSections), então o índice
+  // aponta para a seção do template com o mapa tópico → tema do Banco de Questões.
+  const tmpl = TEMPLATE_DISCIPLINES.find(t => t.id === d.id);
+  const bank = tmpl && tmpl.sections && tmpl.sections[si] && tmpl.sections[si].bank;
+
   const itemsHtml = items.map(item => {
     const state = REV_STATES[item.status || 0];
+    const tema = bank && bank.t[item.label];
     return `
       <div class="item ${item.status === 3 ? 'done' : ''}" data-id="${item.id}" draggable="true" ondragstart="dragStart(event, '${d.id}', ${si}, '${item.id}')">
         <div class="cb-badge ${state.cls}" onclick="cycleStatus('${d.id}', ${si}, '${item.id}')">${state.label}</div>
         <div class="itext">${item.label}</div>
+        ${tema ? `<a class="qbank-link" href="${questionBankLink(bank.s, tema)}" target="_blank" rel="noopener" draggable="false" title="Abrir as questões deste tema no Banco de Questões">📝 Questões</a>` : ''}
         <div class="item-actions"><button class="del-btn" onclick="deleteItem('${d.id}', ${si}, '${item.id}')">Excluir</button></div>
       </div>`;
   }).join('');
@@ -424,3 +434,5 @@ function startCountdown() {
     }
   }, 60 * 1000);
 }
+
+document.getElementById('qbank-hdr').href = QUESTION_BANK_URL;

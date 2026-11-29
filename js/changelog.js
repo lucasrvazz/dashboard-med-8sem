@@ -8,6 +8,7 @@ const CHANGELOG_GROUPS = [
   {
     date: 'Mais recente',
     items: [
+      { emoji: '📝', title: 'Conteúdo ligado ao Banco de Questões', desc: 'Novo botão "📝 Banco de Questões" no topo do site. Na aba Conteúdo de Ped 2, SFC 5, Cirurgia 2 (Ortopedia) e UE-Cir, os tópicos que têm questões no banco ganharam um botão "📝 Questões" que abre direto no tema certo.' },
       { emoji: '🔧', title: 'Títulos do conteúdo de Cirurgia 2 corrigidos', desc: 'Quem já usava o site continuava vendo os títulos antigos (ex.: "Prova Ortopedia/Oftalmologia" numa seção que já só tinha Ortopedia). Agora aparecem as 4 seções com o nome certo: Ortopedia, Anestesiologia, Oftalmologia e Otorrinolaringologia — sem perder o progresso marcado.' },
       { emoji: '🧹', title: 'Atividade de extensão saiu do conteúdo de UE-PED', desc: 'A seção "Atividade de Extensão (vídeos)" foi retirada do checklist de conteúdo de UE-PED — ficam só os temas das duas avaliações.' },
       { emoji: '🧪', title: 'Faltas de UE-PED contam só o lab da sua turma', desc: 'Na sub-aba Faltas de UE-PED, escolha sua turma do Laboratório de Simulação (A a E): só as sessões de lab da sua turma entram na carga horária e no limite de 25% — os labs das outras turmas não contam mais.' },

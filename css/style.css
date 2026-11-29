@@ -271,3 +271,13 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);fon
 .nn-next .nn-eyebrow{background:var(--nn-tint-soft,#f1f5f9);color:var(--nn-tint,var(--slate))}
 .nn-card.nn-now .nn-title{font-size:1.05rem}
 .nn-disc-chip{display:inline-block;padding:3px 10px;border-radius:8px;font-size:.72rem;font-weight:700;margin-bottom:8px}
+
+/* Banco de Questões */
+.qbank-hdr{font-size:.75rem;font-weight:700;color:#fff;text-decoration:none;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:5px 11px;white-space:nowrap;transition:background .2s}
+.qbank-hdr:hover{background:rgba(255,255,255,.26)}
+.qbank-link{flex:none;font-size:.72rem;font-weight:700;color:#0f6a73;background:#dcefef;border:1px solid #9fd3d3;border-radius:99px;padding:4px 10px;text-decoration:none;white-space:nowrap;cursor:pointer}
+.qbank-link:hover{background:#0f6a73;color:#fff}
+.qbank-box{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;background:#f0f9f9;border:1px solid #9fd3d3;border-radius:12px;padding:10px 14px;margin-bottom:16px;font-size:.85rem}
+.qbank-box a{color:#0f6a73;font-weight:700;text-decoration:none}
+.qbank-box a:hover{text-decoration:underline}
+.qbank-hint{flex-basis:100%;font-size:.75rem;color:var(--slate)}

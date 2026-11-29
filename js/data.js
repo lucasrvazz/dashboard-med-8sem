@@ -24,6 +24,11 @@ function buildWeeklyPlaceholderSchedule(startISO, endISO, dow, time, skipISO, la
 }
 
 // Estados do checklist de revisão (usados também pelo app.js)
+// Banco de Questões (artifact). Aceita #<matéria> e #<matéria>-tema-<n> (sem barra: a página do claude.ai descarta # com barra).
+const QUESTION_BANK_URL = 'https://claude.ai/artifact/CxwBbfcRqTcssngwsrYG1V';
+const QUESTION_BANK_NAMES = { ped2: 'Pediatria 2', sfc5: 'SFC 5', ortop: 'Ortopedia', ue4: 'UE4 · Cirurgia' };
+function questionBankLink(subject, tema) { return QUESTION_BANK_URL + '#' + subject + (tema ? '-tema-' + tema : ''); }
+
 const REV_STATES = [
   { label: '📚 Estudar', cls: 's-0', icon: '📚' },
   { label: '✅ Estudado', cls: 's-1', icon: '✅' },
@@ -119,9 +124,11 @@ const TEMPLATE_DISCIPLINES = [
   ],
   // Seções que já existiram e foram retiradas — some também para quem já tinha salvo.
   removedSections: ['Queixas clínicas prevalentes na APS', 'Urgência e emergência na APS'],
+  // Matérias desta disciplina no Banco de Questões (QUESTION_BANK_URL).
+  bankSubjects: ["sfc5"],
   sections: [
     { title: 'Antes da Avaliação Teórica 1 (até 09/09)', items: ['Rede de Urgência e Emergência','Acolhimento e Classificação de Risco na APS','Queimadura, choque e anafilaxia','HAS e DM descompensados','Dor abdominal','Acidentes com animais peçonhentos'] },
-    { title: 'Antes da Avaliação Teórica 2 (até 25/11)', items: ['Tontura','Dor lombar','Tosse','Dispneia','Mordeduras: profilaxia da raiva e do tétano','Abordagem da violência na APS','Cefaleia'] },
+    { title: 'Antes da Avaliação Teórica 2 (até 25/11)', bank: {"s": "sfc5", "t": {"Tontura": "1", "Dor lombar": "2", "Tosse": "3", "Dispneia": "4", "Mordeduras: profilaxia da raiva e do tétano": "5", "Abordagem da violência na APS": "6", "Cefaleia": "7"}}, items: ['Tontura','Dor lombar','Tosse','Dispneia','Mordeduras: profilaxia da raiva e do tétano','Abordagem da violência na APS','Cefaleia'] },
     { title: 'Antes da Avaliação Teórica 3 (até 09/12)', items: ['Disúria','Ansiedade e Reforma Psiquiátrica','Depressão e ideação suicida','Diarreia','Álcool, dependência e abstinência','Dor torácica'] }
   ],
   // Horário fixo semanal: Quarta-feira, 13h às 17h.
@@ -203,12 +210,14 @@ const TEMPLATE_DISCIPLINES = [
     { id: 'prsa2', label: 'Prova Saúde do Adolescente 2 (19/11)', weight: 0.0525, max: 10 },
     { id: 'cirurgia', label: 'Prova Módulo Cirurgia (27/11)', weight: 0.15, max: 10 }
   ],
+  // Matérias desta disciplina no Banco de Questões (QUESTION_BANK_URL).
+  bankSubjects: ["ped2"],
   sections: [
     { title: 'Prova Parcial — Módulo Criança (13/10)', items: ['Uso de telas na pediatria','Como conduzir a criança com sopro','Pneumonia','Crescimento: pré-escolar ao pré-adolescente','Cuidados paliativos','Diagnóstico clínico/laboratorial em genética','Obesidade sindrômica/monogênica','Doença celíaca','Radiologia na Pediatria','Infecção do trato urinário'] },
-    { title: 'Prova Final — Módulo Criança (24/11)', items: ['Calendário vacinal','Dermatite atópica','Transtorno do espectro autista','Homeopatia','Desidratação','Atividade física para crianças e adolescentes','Asma','Condições neurológicas crônicas'] },
+    { title: 'Prova Final — Módulo Criança (24/11)', bank: {"s": "ped2", "t": {"Dermatite atópica": "1", "Transtorno do espectro autista": "2", "Homeopatia": "3", "Desidratação": "4", "Atividade física para crianças e adolescentes": "5", "Asma": "6", "Condições neurológicas crônicas": "7", "Calendário vacinal": "8"}}, items: ['Calendário vacinal','Dermatite atópica','Transtorno do espectro autista','Homeopatia','Desidratação','Atividade física para crianças e adolescentes','Asma','Condições neurológicas crônicas'] },
     { title: 'Prova Parcial — Módulo Adolescente (08/10)', items: ['Puericultura do adolescente','Sexualidade na adolescência','Exame neurológico do lactente e criança maior','Sistema locomotor e diagnóstico diferencial de artralgia','Diagnóstico clínico/laboratorial de doenças genéticas'] },
-    { title: 'Prova Final — Módulo Adolescente (19/11)', items: ['Infecção de vias aéreas superiores','Sepse','Asma','Depressão na adolescência','Violência contra criança e adolescente','Atividade física para crianças e adolescentes'] },
-    { title: 'Prova Módulo Cirurgia Pediátrica (27/11)', items: ['Médicos Saudáveis, Pacientes Saudáveis','Erro Médico','Anestesiologia em Pediatria','Incongruência de gênero','Urologia Pediátrica cirúrgica','Cirurgias otorrinolaringológicas na pediatria','Controle clínico no pós-operatório','Deformidade da coluna/quadril da criança','TCE e hemorragia subaracnoidea','Oncologia Pediátrica','Gestação na adolescência','Desvio/dismetrias dos MMII; pé da criança e adolescente','Apendicite em pacientes pediátricos'] }
+    { title: 'Prova Final — Módulo Adolescente (19/11)', bank: {"s": "ped2", "t": {"Sepse": "9", "Asma": "10", "Depressão na adolescência": "11", "Violência contra criança e adolescente": "12", "Atividade física para crianças e adolescentes": "13"}}, items: ['Infecção de vias aéreas superiores','Sepse','Asma','Depressão na adolescência','Violência contra criança e adolescente','Atividade física para crianças e adolescentes'] },
+    { title: 'Prova Módulo Cirurgia Pediátrica (27/11)', bank: {"s": "ped2", "t": {"Erro Médico": "14", "Anestesiologia em Pediatria": "15", "Incongruência de gênero": "16", "Urologia Pediátrica cirúrgica": "17", "Cirurgias otorrinolaringológicas na pediatria": "18", "Controle clínico no pós-operatório": "19", "Deformidade da coluna/quadril da criança": "20", "TCE e hemorragia subaracnoidea": "21", "Oncologia Pediátrica": "22", "Desvio/dismetrias dos MMII; pé da criança e adolescente": "23", "Apendicite em pacientes pediátricos": "24"}}, items: ['Médicos Saudáveis, Pacientes Saudáveis','Erro Médico','Anestesiologia em Pediatria','Incongruência de gênero','Urologia Pediátrica cirúrgica','Cirurgias otorrinolaringológicas na pediatria','Controle clínico no pós-operatório','Deformidade da coluna/quadril da criança','TCE e hemorragia subaracnoidea','Oncologia Pediátrica','Gestação na adolescência','Desvio/dismetrias dos MMII; pé da criança e adolescente','Apendicite em pacientes pediátricos'] }
   ],
   // Horário fixo semanal (grade oficial): Terça 11h-12h (módulo Criança); Quinta 8h-10h (módulo
   // Criança) e 11h-12h (módulo Adolescente); Sexta 8h-10h (módulo Cirurgia).
@@ -300,8 +309,10 @@ const TEMPLATE_DISCIPLINES = [
   ],
   // Títulos antigos (de antes da separação por especialidade) — trocados pelos atuais.
   legacySectionTitles: ['Prova Ortopedia/Oftalmologia', 'Prova de Anestesia', 'Prova de Otorrinolaringologia'],
+  // Matérias desta disciplina no Banco de Questões (QUESTION_BANK_URL).
+  bankSubjects: ["ortop"],
   sections: [
-    { title: 'Ortopedia', items: ['Introdução à ortopedia e traumatologia','Conceitos básicos de ortopedia / investigação diagnóstica em ortopedia','Traumatologia: fraturas — classificação, aspectos clínicos e consolidação','Lesões traumáticas fundamentais: contusões, entorses, fraturas, luxações, lesões musculares e tendinopatias','Infecções osteoarticulares: osteomielite, artrite séptica, tuberculose','Lombalgias mecânicas, lombociatalgias','Osteoartroses','Tumores ósseos'] },
+    { title: 'Ortopedia', bank: {"s": "ortop", "t": {"Conceitos básicos de ortopedia / investigação diagnóstica em ortopedia": "1", "Traumatologia: fraturas — classificação, aspectos clínicos e consolidação": "2", "Lesões traumáticas fundamentais: contusões, entorses, fraturas, luxações, lesões musculares e tendinopatias": "3", "Infecções osteoarticulares: osteomielite, artrite séptica, tuberculose": "4", "Lombalgias mecânicas, lombociatalgias": "5", "Osteoartroses": "6"}}, items: ['Introdução à ortopedia e traumatologia','Conceitos básicos de ortopedia / investigação diagnóstica em ortopedia','Traumatologia: fraturas — classificação, aspectos clínicos e consolidação','Lesões traumáticas fundamentais: contusões, entorses, fraturas, luxações, lesões musculares e tendinopatias','Infecções osteoarticulares: osteomielite, artrite séptica, tuberculose','Lombalgias mecânicas, lombociatalgias','Osteoartroses','Tumores ósseos'] },
     { title: 'Anestesiologia', items: ['Avaliação e preparo pré-anestésico','Via aérea e ventilação','Anestesia geral','Anestesia regional','Complicações em anestesia','Dor: neurofisiologia e aspectos clínicos'] },
     { title: 'Oftalmologia', items: ['Exame oftalmológico normal e ametropias','Diagnóstico diferencial de olho vermelho','Catarata','Glaucoma','Plástica ocular','Estrabismo','Retinopatia diabética e hipertensiva','Doenças sistêmicas e olho'] },
     { title: 'Otorrinolaringologia', items: ['Anatomo-fisiologia do órgão vestíbulo-coclear, cavidade nasal/seios paranasais, cavidade oral, faringe/laringe e pescoço','Otites e suas complicações — tratamento','Rinossinusites agudas e crônicas — complicações e tratamento','Indicações operatórias das doenças do anel linfático de Waldeyer','Produção da voz e da fala humana — disfonias e tratamentos','Principais doenças tumorais em ORL (câncer de cavidade oral e laringe)','Urgências e emergências em ORL: epistaxe, paralisia facial periférica, surdez súbita','Principais afecções das glândulas salivares'] }
@@ -355,9 +366,11 @@ const TEMPLATE_DISCIPLINES = [
     { id: 'prova1', label: 'Avaliação I (21/10)', weight: 0.45, max: 50 },
     { id: 'prova2', label: 'Avaliação II (14/12)', weight: 0.45, max: 50 }
   ],
+  // Matérias desta disciplina no Banco de Questões (QUESTION_BANK_URL).
+  bankSubjects: ["ue4"],
   sections: [
     {
-      title: 'Conteúdo — Avaliação I',
+      title: 'Conteúdo — Avaliação I', bank: {"s": "ue4", "t": {"Atendimento ao politraumatizado": "1", "Urgências colorretais comuns no PS 1 (abscesso anorretal, fissura anal, trombose hemorroidária)": "2", "Anestesiologia no politrauma (manejo de via aérea, manejo hemodinâmico)": "3", "Urgências e emergências neurocirúrgicas (TCE, AVC hemorrágico, HIC, trauma raquimedular)": "4", "Principais urgências e emergências em otorrinolaringologia": "5", "Urgências e emergências músculo-esqueléticas (fraturas expostas, trauma músculo-esquelético)": "6", "Urgências em oftalmologia (trauma contuso, trauma perfurante, queimaduras químicas e térmicas)": "7"}},
       items: [
         'Atendimento ao politraumatizado',
         'Urgências colorretais comuns no PS 1 (abscesso anorretal, fissura anal, trombose hemorroidária)',
@@ -369,7 +382,7 @@ const TEMPLATE_DISCIPLINES = [
       ]
     },
     {
-      title: 'Conteúdo — Avaliação II',
+      title: 'Conteúdo — Avaliação II', bank: {"s": "ue4", "t": {"Urgências colorretais comuns no PS 2 (ileostomia e colostomia)": "2", "Queimaduras (avaliação inicial e manejo do paciente queimado, indicações de transferência)": "8", "Urgências urológicas (trauma/fratura peniana, escroto agudo, hematúria aguda, trauma do sistema urinário)": "8"}},
       items: [
         'Urgências colorretais comuns no PS 2 (ileostomia e colostomia)',
         'Emergências vasculares (aneurisma de aorta abdominal roto, lesões vasculares agudas, tratamento endovascular, complicações de acessos)',
