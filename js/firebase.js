@@ -114,8 +114,26 @@ function ensureGCalToken() {
 //  - Além disso, o status (concluído ou não) de cada tópico é lembrado por texto
 //    globalmente entre todas as seções salvas, como uma segunda rede de segurança:
 //    mesmo um tópico que "mudou de seção" continua com o progresso certo.
-function mergeSections(tmplSections, savedSections, removedTitles, legacyTitles) {
+function mergeSections(tmplSections, savedSections, removedTitles, legacyTitles, itemAliases) {
   tmplSections = tmplSections || [];
+  // Tópicos renomeados ou fundidos no template (itemAliases em data.js: nome antigo →
+  // nome novo). Trocamos o nome antigo pelo novo antes de tudo, para o progresso seguir
+  // o tópico. Se dois antigos viram o mesmo novo, fica um só, com o maior status.
+  const aliases = itemAliases || {};
+  if (Object.keys(aliases).length) {
+    savedSections = (savedSections || []).map(sec => {
+      const byLabel = {};
+      const items = [];
+      (sec.items || []).forEach(i => {
+        const label = (i && aliases[i.label]) || (i && i.label);
+        if (i && byLabel[label]) { byLabel[label].status = Math.max(byLabel[label].status || 0, i.status || 0); return; }
+        const it = i ? { ...i, label } : i;
+        if (it) byLabel[label] = it;
+        items.push(it);
+      });
+      return { ...sec, items };
+    });
+  }
   // Títulos que eram o padrão do template antigamente (legacySectionTitles em data.js):
   // se o título salvo ainda é um deles, o aluno não o renomeou — usamos o título novo.
   const legacy = new Set(legacyTitles || []);
@@ -195,7 +213,7 @@ async function loadFromFirestore() {
           d.calcDesc = tmpl.calcDesc;
           d.schedule = tmpl.schedule;
           d.passingGrade = tmpl.passingGrade;
-          d.sections = mergeSections(tmpl.sections, d.sections, tmpl.removedSections, tmpl.legacySectionTitles);
+          d.sections = mergeSections(tmpl.sections, d.sections, tmpl.removedSections, tmpl.legacySectionTitles, tmpl.itemAliases);
         }
         if (!d.sections) d.sections = [];
         d.sections.forEach(s => s.items.forEach(i => { if (i.status === undefined) i.status = 0; }));

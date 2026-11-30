@@ -8,6 +8,7 @@ const CHANGELOG_GROUPS = [
   {
     date: 'Mais recente',
     items: [
+      { emoji: '👁️', title: 'Oftalmologia ligada ao Banco de Questões', desc: 'O conteúdo de Oftalmologia (Cirurgia 2) agora tem 6 tópicos, iguais aos temas do banco: Exame oftalmológico, refração e ametropias · Olho vermelho, trauma ocular e queimaduras · Catarata · Glaucoma · Estrabismo, ambliopia, pálpebra e órbita · Retinopatia diabética e hipertensiva. Cada um tem o botão "📝 Questões". O que você já tinha marcado nos tópicos antigos passou para os novos.' },
       { emoji: '🧹', title: 'Ortopedia sem tópicos que não tiveram aula', desc: 'Saíram "Introdução à ortopedia e traumatologia" e "Tumores ósseos" do conteúdo de Ortopedia (Cirurgia 2).' },
       { emoji: '📝', title: 'Conteúdo ligado ao Banco de Questões', desc: 'Novo botão "📝 Banco de Questões" no topo do site. Na aba Conteúdo de Ped 2, SFC 5, Cirurgia 2 (Ortopedia) e UE-Cir, os tópicos que têm questões no banco ganharam um botão "📝 Questões" que abre direto no tema certo.' },
       { emoji: '🔧', title: 'Títulos do conteúdo de Cirurgia 2 corrigidos', desc: 'Quem já usava o site continuava vendo os títulos antigos (ex.: "Prova Ortopedia/Oftalmologia" numa seção que já só tinha Ortopedia). Agora aparecem as 4 seções com o nome certo: Ortopedia, Anestesiologia, Oftalmologia e Otorrinolaringologia — sem perder o progresso marcado.' },

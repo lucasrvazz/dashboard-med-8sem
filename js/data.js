@@ -26,7 +26,7 @@ function buildWeeklyPlaceholderSchedule(startISO, endISO, dow, time, skipISO, la
 // Estados do checklist de revisão (usados também pelo app.js)
 // Banco de Questões (artifact). Aceita #<matéria> e #<matéria>-tema-<n> (sem barra: a página do claude.ai descarta # com barra).
 const QUESTION_BANK_URL = 'https://claude.ai/artifact/CxwBbfcRqTcssngwsrYG1V';
-const QUESTION_BANK_NAMES = { ped2: 'Pediatria 2', sfc5: 'SFC 5', ortop: 'Ortopedia', ue4: 'UE4 · Cirurgia' };
+const QUESTION_BANK_NAMES = { ped2: 'Pediatria 2', sfc5: 'SFC 5', ortop: 'Ortopedia', oftalmo: 'Oftalmologia', ue4: 'UE4 · Cirurgia' };
 function questionBankLink(subject, tema) { return QUESTION_BANK_URL + '#' + subject + (tema ? '-tema-' + tema : ''); }
 
 const REV_STATES = [
@@ -310,11 +310,20 @@ const TEMPLATE_DISCIPLINES = [
   // Títulos antigos (de antes da separação por especialidade) — trocados pelos atuais.
   legacySectionTitles: ['Prova Ortopedia/Oftalmologia', 'Prova de Anestesia', 'Prova de Otorrinolaringologia'],
   // Matérias desta disciplina no Banco de Questões (QUESTION_BANK_URL).
-  bankSubjects: ["ortop"],
+  bankSubjects: ["ortop", "oftalmo"],
+  // Tópicos renomeados/fundidos (nome antigo → nome atual): o progresso marcado no nome
+  // antigo passa para o novo (ver mergeSections em js/firebase.js).
+  itemAliases: {
+    'Exame oftalmológico normal e ametropias': 'Exame oftalmológico, refração e ametropias',
+    'Diagnóstico diferencial de olho vermelho': 'Olho vermelho, trauma ocular e queimaduras',
+    'Plástica ocular': 'Estrabismo, ambliopia, pálpebra e órbita',
+    'Estrabismo': 'Estrabismo, ambliopia, pálpebra e órbita',
+    'Doenças sistêmicas e olho': 'Retinopatia diabética e hipertensiva'
+  },
   sections: [
     { title: 'Ortopedia', bank: {"s": "ortop", "t": {"Conceitos básicos de ortopedia / investigação diagnóstica em ortopedia": "1", "Traumatologia: fraturas — classificação, aspectos clínicos e consolidação": "2", "Lesões traumáticas fundamentais: contusões, entorses, fraturas, luxações, lesões musculares e tendinopatias": "3", "Infecções osteoarticulares: osteomielite, artrite séptica, tuberculose": "4", "Lombalgias mecânicas, lombociatalgias": "5", "Osteoartroses": "6"}}, items: ['Conceitos básicos de ortopedia / investigação diagnóstica em ortopedia','Traumatologia: fraturas — classificação, aspectos clínicos e consolidação','Lesões traumáticas fundamentais: contusões, entorses, fraturas, luxações, lesões musculares e tendinopatias','Infecções osteoarticulares: osteomielite, artrite séptica, tuberculose','Lombalgias mecânicas, lombociatalgias','Osteoartroses'] },
     { title: 'Anestesiologia', items: ['Avaliação e preparo pré-anestésico','Via aérea e ventilação','Anestesia geral','Anestesia regional','Complicações em anestesia','Dor: neurofisiologia e aspectos clínicos'] },
-    { title: 'Oftalmologia', items: ['Exame oftalmológico normal e ametropias','Diagnóstico diferencial de olho vermelho','Catarata','Glaucoma','Plástica ocular','Estrabismo','Retinopatia diabética e hipertensiva','Doenças sistêmicas e olho'] },
+    { title: 'Oftalmologia', bank: {"s": "oftalmo", "t": {"Exame oftalmológico, refração e ametropias": "1", "Olho vermelho, trauma ocular e queimaduras": "2", "Catarata": "3", "Glaucoma": "4", "Estrabismo, ambliopia, pálpebra e órbita": "5", "Retinopatia diabética e hipertensiva": "6"}}, items: ['Exame oftalmológico, refração e ametropias','Olho vermelho, trauma ocular e queimaduras','Catarata','Glaucoma','Estrabismo, ambliopia, pálpebra e órbita','Retinopatia diabética e hipertensiva'] },
     { title: 'Otorrinolaringologia', items: ['Anatomo-fisiologia do órgão vestíbulo-coclear, cavidade nasal/seios paranasais, cavidade oral, faringe/laringe e pescoço','Otites e suas complicações — tratamento','Rinossinusites agudas e crônicas — complicações e tratamento','Indicações operatórias das doenças do anel linfático de Waldeyer','Produção da voz e da fala humana — disfonias e tratamentos','Principais doenças tumorais em ORL (câncer de cavidade oral e laringe)','Urgências e emergências em ORL: epistaxe, paralisia facial periférica, surdez súbita','Principais afecções das glândulas salivares'] }
   ],
   // Horário fixo semanal: Segunda-feira, blocos teóricos 11h-11:50h e 13h-13:50h — mais os
