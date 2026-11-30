@@ -218,10 +218,15 @@ const TEMPLATE_DISCIPLINES = [
   ],
   // Matérias desta disciplina no Banco de Questões (QUESTION_BANK_URL).
   bankSubjects: ["ped2"],
+  // Tópicos renomeados (nome antigo → nome atual): o progresso marcado segue o tópico.
+  itemAliases: {
+    'Puericultura do adolescente': 'Puericultura do adolescente e principais problemas',
+    'Exame neurológico do lactente e criança maior': 'Exame neurológico do lactente e da criança maior'
+  },
   sections: [
     { title: 'Prova Parcial — Módulo Criança (13/10)', items: ['Uso de telas na pediatria','Como conduzir a criança com sopro','Pneumonia','Crescimento: pré-escolar ao pré-adolescente','Cuidados paliativos','Diagnóstico clínico/laboratorial em genética','Obesidade sindrômica/monogênica','Doença celíaca','Radiologia na Pediatria','Infecção do trato urinário'] },
     { title: 'Prova Final — Módulo Criança (24/11)', bank: {"s": "ped2", "t": {"Dermatite atópica": "1", "Transtorno do espectro autista": "2", "Homeopatia": "3", "Desidratação": "4", "Atividade física para crianças e adolescentes": "5", "Asma": "6", "Condições neurológicas crônicas": "7", "Calendário vacinal": "8"}}, items: ['Calendário vacinal','Dermatite atópica','Transtorno do espectro autista','Homeopatia','Desidratação','Atividade física para crianças e adolescentes','Asma','Condições neurológicas crônicas'] },
-    { title: 'Prova Parcial — Módulo Adolescente (08/10)', items: ['Puericultura do adolescente','Sexualidade na adolescência','Exame neurológico do lactente e criança maior','Sistema locomotor e diagnóstico diferencial de artralgia','Diagnóstico clínico/laboratorial de doenças genéticas'] },
+    { title: 'Prova Parcial — Módulo Adolescente (08/10)', items: ['Puericultura do adolescente e principais problemas','Sexualidade na adolescência','Exame neurológico do lactente e da criança maior','Discussão de casos — crescimento e puberdade','Sistema locomotor e diagnóstico diferencial de artralgia','Diagnóstico clínico/laboratorial de doenças genéticas','Doença celíaca','Radiologia na Pediatria','Adolescente — Passando a bola','Infecção do trato urinário'] },
     { title: 'Prova Final — Módulo Adolescente (19/11)', bank: {"s": "ped2", "t": {"Sepse": "9", "Asma": "10", "Depressão na adolescência": "11", "Violência contra criança e adolescente": "12", "Atividade física para crianças e adolescentes": "13"}}, items: ['Infecção de vias aéreas superiores','Sepse','Asma','Depressão na adolescência','Violência contra criança e adolescente','Atividade física para crianças e adolescentes'] },
     { title: 'Prova Módulo Cirurgia Pediátrica (27/11)', bank: {"s": "ped2", "t": {"Erro Médico": "14", "Anestesiologia em Pediatria": "15", "Incongruência de gênero": "16", "Urologia Pediátrica cirúrgica": "17", "Cirurgias otorrinolaringológicas na pediatria": "18", "Controle clínico no pós-operatório": "19", "Deformidade da coluna/quadril da criança": "20", "TCE e hemorragia subaracnoidea": "21", "Oncologia Pediátrica": "22", "Desvio/dismetrias dos MMII; pé da criança e adolescente": "23", "Apendicite em pacientes pediátricos": "24"}}, items: ['Médicos Saudáveis, Pacientes Saudáveis','Erro Médico','Anestesiologia em Pediatria','Incongruência de gênero','Urologia Pediátrica cirúrgica','Cirurgias otorrinolaringológicas na pediatria','Controle clínico no pós-operatório','Deformidade da coluna/quadril da criança','TCE e hemorragia subaracnoidea','Oncologia Pediátrica','Gestação na adolescência','Desvio/dismetrias dos MMII; pé da criança e adolescente','Apendicite em pacientes pediátricos'] }
   ],
@@ -238,7 +243,7 @@ const TEMPLATE_DISCIPLINES = [
     {date:'2026-08-20', time:'11:00', type:'aula', title:'Sexualidade na adolescência', prof:'Marilúcia Picanço', local:'UCA'},
     {date:'2026-08-21', time:'08:00', dur:120, type:'aula', title:'Erro Médico', prof:'Rodrigo Garbero', local:'UCA'},
     {date:'2026-08-25', time:'11:00', type:'aula', title:'Pneumonia', prof:'Rodrigo', local:'UCA'},
-    {date:'2026-08-27', time:'08:00', dur:120, type:'aula', title:'Adolescente — "Passando a bola"', prof:'Lisiane Segutti', local:'UCA'},
+    {date:'2026-08-27', time:'08:00', dur:120, type:'aula', title:'Adolescente — Passando a bola', prof:'Lisiane Segutti', local:'UCA'},
     {date:'2026-08-27', time:'11:00', type:'aula', title:'Exame neurológico do lactente e criança maior', prof:'Lisiane Segutti', local:'UCA'},
     {date:'2026-08-28', time:'08:00', dur:120, type:'aula', title:'Anestesiologia em Pediatria', prof:'Cátia', local:'UCA'},
     {date:'2026-09-01', time:'11:00', type:'aula', title:'Crescimento: pré-escolar ao pré-adolescente', prof:'Luiz Claudio', local:'UCA'},
