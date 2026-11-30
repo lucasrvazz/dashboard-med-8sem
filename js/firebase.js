@@ -215,6 +215,21 @@ async function loadFromFirestore() {
           d.schedule = tmpl.schedule;
           d.passingGrade = tmpl.passingGrade;
           d.sections = mergeSections(tmpl.sections, d.sections, tmpl.removedSections, tmpl.legacySectionTitles, tmpl.itemAliases);
+          // Reordenação única: quando sectionsOrderVersion muda em data.js, os tópicos voltam
+          // à ordem do template (sem perder o status). Depois disso, o arraste do aluno vale de novo.
+          if (tmpl.sectionsOrderVersion) {
+            const ov = userSettings.sectionsOrder || (userSettings.sectionsOrder = {});
+            if (ov[d.id] !== tmpl.sectionsOrderVersion) {
+              tmpl.sections.forEach((ts, si) => {
+                const sec = d.sections[si];
+                if (!sec) return;
+                const pos = new Map(ts.items.map((l, k) => [l, k]));
+                sec.items.sort((x, y) => (pos.has(x.label) ? pos.get(x.label) : 1e9) - (pos.has(y.label) ? pos.get(y.label) : 1e9));
+              });
+              ov[d.id] = tmpl.sectionsOrderVersion;
+              setTimeout(() => scheduleSave(), 0);
+            }
+          }
         }
         if (!d.sections) d.sections = [];
         d.sections.forEach(s => s.items.forEach(i => { if (i.status === undefined) i.status = 0; }));

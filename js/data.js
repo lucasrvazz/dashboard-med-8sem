@@ -54,6 +54,8 @@ const TEMPLATE_DISCIPLINES = [
   // Seções que já existiram e foram retiradas — some também para quem já tinha salvo.
   removedSections: ['Atividade de Extensão (vídeos — entrega 24/11)'],
   legacySectionTitles: ['2ª Avaliação (até 01/12)'],
+  // Muda este valor para forçar uma vez a ordem do template no conteúdo de quem já usa o site.
+  sectionsOrderVersion: 'cronograma-final-1',
   // Tópicos renomeados/fundidos pelo cronograma final (nome antigo → nome atual).
   itemAliases: {
     'Introdução à disciplina / MINI PALS': 'MINI PALS',
