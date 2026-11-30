@@ -53,9 +53,16 @@ const TEMPLATE_DISCIPLINES = [
   ],
   // Seções que já existiram e foram retiradas — some também para quem já tinha salvo.
   removedSections: ['Atividade de Extensão (vídeos — entrega 24/11)'],
+  legacySectionTitles: ['2ª Avaliação (até 01/12)'],
+  // Tópicos renomeados/fundidos pelo cronograma final (nome antigo → nome atual).
+  itemAliases: {
+    'Introdução à disciplina / MINI PALS': 'MINI PALS',
+    'Lab. Simulação — Ventilação': 'Ventilação (Lab. Simulação)',
+    'Lab. Simulação — PCR': 'PCR (Parada Cardiorrespiratória)'
+  },
   sections: [
-    { title: '1ª Avaliação (até 20/10)', items: ['Introdução à disciplina / MINI PALS','Bronquiolite viral aguda','Distúrbios Respiratórios (Laringite/Crise; OVACE)','Asma — Crise','Convulsões em PS PED','PCR (Parada Cardiorrespiratória)','Oxigenoterapia','Lab. Simulação — Ventilação','Lab. Simulação — PCR','Febre sem sinais localizatórios','Criança Gravemente Enferma','Choque séptico','Cetoacidose diabética'] },
-    { title: '2ª Avaliação (até 01/12)', items: ['Meningite e Encefalite','Hidratação em Emergência Pediátrica','ITU em Emergência','Intoxicações','Distúrbio Ácido-Básico','TCE (Traumatismo Cranioencefálico)','Urgências Dermatológicas','Queimados','Cefaleia','Emergências Hematológicas'] }
+    { title: '1ª Avaliação (até 20/10)', items: ['MINI PALS','Bronquiolite viral aguda','Distúrbios Respiratórios (Laringite/Crise; OVACE)','Convulsões em PS PED','Asma — Crise','PCR (Parada Cardiorrespiratória)','Oxigenoterapia','Ventilação (Lab. Simulação)','TCE (Traumatismo Cranioencefálico)','Doenças exantemáticas em PS PED','Cetoacidose diabética'] },
+    { title: '2ª Avaliação — todo o conteúdo do semestre (01/12)', items: ['MINI PALS','Bronquiolite viral aguda','Distúrbios Respiratórios (Laringite/Crise; OVACE)','Convulsões em PS PED','Asma — Crise','PCR (Parada Cardiorrespiratória)','Oxigenoterapia','Ventilação (Lab. Simulação)','TCE (Traumatismo Cranioencefálico)','Doenças exantemáticas em PS PED','Cetoacidose diabética','Meningite e Encefalite','Hidratação em Emergência Pediátrica','Intoxicações','Febre sem sinais localizatórios','ITU em Emergência','Distúrbio Ácido-Básico','Criança Gravemente Enferma','Choque séptico','Queimados','Cefaleia'] }
   ],
   // Horário fixo semanal: Terça e Quarta, bloco 10h-11h (Turma A/C) ou 11h-12h (Turma B/D).
   // Exceção: os Laboratórios de Simulação (set/out) têm 5 turmas (A-E) em horários
@@ -65,7 +72,7 @@ const TEMPLATE_DISCIPLINES = [
     {date:'2026-08-12', time:'10:00', type:'aula', title:'MINI PALS', prof:'Meimei', local:'BSA Sul - Bloco Térreo (sala 41/10)'},
     {date:'2026-08-18', time:'10:00', type:'aula', title:'Bronquiolite viral aguda', prof:'Cássia', local:'UCA - Sala Multiuso (Enfermaria, 1º andar)'},
     {date:'2026-08-19', time:'10:00', type:'aula', title:'Distúrbios Respiratórios (Laringite/Crise; OVACE)', prof:'Cássia', local:'BSA Sul - Bloco Térreo (sala 41/10)'},
-    {date:'2026-08-25', time:'10:00', type:'aula', title:'Convulsões em PS PED', prof:'Meimei', local:'UCA - Sala Multiuso (Enfermaria, 1º andar)'},
+    {date:'2026-08-25', time:'10:00', type:'aula', title:'Convulsões em PS PED', prof:'Cássia', local:'UCA - Sala Multiuso (Enfermaria, 1º andar)'},
     {date:'2026-08-26', time:'10:00', type:'aula', title:'Asma — Crise', prof:'Cássia', local:'BSA Sul - Bloco Térreo (sala 41/10)'},
     {date:'2026-09-01', time:'10:00', type:'aula', title:'PCR', prof:'Meimei', local:'UCA - Sala Multiuso (Enfermaria, 1º andar)'},
     {date:'2026-09-02', time:'10:00', type:'aula', title:'Oxigenoterapia', prof:'Meimei', local:'BSA Sul - Bloco Térreo (sala 41/10)'},
@@ -74,8 +81,8 @@ const TEMPLATE_DISCIPLINES = [
     {date:'2026-09-09', time:'10:00', type:'aula', title:'TCE (Traumatismo Cranioencefálico)', prof:'Karina', local:'BSA Sul - Bloco Térreo (sala 41/10)'},
     {date:'2026-09-15', time:'10:00', type:'seminario', title:'Seminário Integrador (14 a 17/09)', prof:'Cássia e Meimei', local:'UCA - Sala Multiuso (Enfermaria, 1º andar)'},
     {date:'2026-09-16', time:'10:00', type:'seminario', title:'Seminário Integrador (14 a 17/09)', prof:'Meimei', local:'BSA Sul - Bloco Térreo (sala 41/10)'},
-    {date:'2026-09-22', time:'10:00', type:'aula', title:'Febre sem sinais localizatórios', prof:'Cássia', local:'UCA - Sala Multiuso (Enfermaria, 1º andar)'},
-    {date:'2026-09-23', time:'10:00', type:'aula', title:'Criança Gravemente Enferma', prof:'Felipe', local:'BSA Sul - Bloco Térreo (sala 41/10)'},
+    {date:'2026-09-22', type:'evento', title:'SEMUNI — sem aula'},
+    {date:'2026-09-23', type:'evento', title:'SEMUNI — sem aula'},
     {date:'2026-09-29', time:'10:00', type:'estagio', title:'Lab. Simulação — Ventilação (Turma C)', local:'Lab. Simulação HUB - Unidade II', prof:'Cássia e Meimei'},
     {date:'2026-09-29', time:'12:00', type:'estagio', title:'Lab. Simulação — Ventilação (Turma D)', local:'Lab. Simulação HUB - Unidade II', prof:'Cássia e Meimei'},
     {date:'2026-09-30', time:'10:00', type:'estagio', title:'Lab. Simulação — Ventilação (Turma E)', local:'Lab. Simulação HUB - Unidade II', prof:'Cássia e Meimei'},
@@ -84,23 +91,22 @@ const TEMPLATE_DISCIPLINES = [
     {date:'2026-10-06', time:'12:00', type:'estagio', title:'Lab. Simulação — PCR (Turma C)', local:'Lab. Simulação HUB - Unidade II', prof:'Cássia e Meimei'},
     {date:'2026-10-07', time:'10:00', type:'estagio', title:'Lab. Simulação — PCR (Turma D)', local:'Lab. Simulação HUB - Unidade II', prof:'Cássia e Meimei'},
     {date:'2026-10-07', time:'11:00', type:'estagio', title:'Lab. Simulação — PCR (Turma E)', local:'Lab. Simulação HUB - Unidade II', prof:'Cássia e Meimei'},
-    {date:'2026-10-13', time:'10:00', type:'aula', title:'Choque séptico', prof:'Meimei', local:'UCA - Sala Multiuso (Enfermaria, 1º andar)'},
+    {date:'2026-10-13', time:'10:00', type:'aula', title:'Doenças exantemáticas em PS PED', prof:'Aline', local:'UCA - Sala Multiuso (Enfermaria, 1º andar)'},
     {date:'2026-10-14', time:'10:00', type:'aula', title:'Cetoacidose diabética', prof:'Luiz Claudio', local:'BSA Sul - Bloco Térreo (sala 41/10)'},
     {date:'2026-10-20', time:'10:00', type:'prova', title:'PROVA PARCIAL', assessmentId:'av1', prof:'Cássia', local:'UCA - Sala Multiuso (Enfermaria, 1º andar)'},
     {date:'2026-10-21', time:'10:00', type:'aula', title:'Meningite e Encefalite', prof:'Karina', local:'BSA Sul - Bloco Térreo (sala 41/10)'},
     {date:'2026-10-27', time:'10:00', type:'aula', title:'Hidratação em Emergência Pediátrica (prática)', prof:'Meimei', local:'UCA - Sala Multiuso (Enfermaria, 1º andar)'},
-    {date:'2026-10-28', type:'evento', title:'Ponto facultativo — sem aula'},
-    {date:'2026-10-29', time:'10:00', type:'aula', title:'Intoxicações', prof:'Karina', local:'BSA Sul - Bloco Térreo (sala 41/10)'},
-    {date:'2026-11-03', time:'10:00', type:'aula', title:'ITU em Emergência', prof:'Meimei', local:'UCA - Sala Multiuso (Enfermaria, 1º andar)'},
+    {date:'2026-10-28', time:'10:00', type:'aula', title:'Intoxicações', prof:'Karina', local:'BSA Sul - Bloco Térreo (sala 41/10)'},
+    {date:'2026-11-03', time:'10:00', type:'aula', title:'Febre sem sinais localizatórios (FSSL)', prof:'Cássia', local:'UCA - Sala Multiuso (Enfermaria, 1º andar)'},
+    {date:'2026-11-04', time:'10:00', type:'aula', title:'ITU em Emergência', prof:'Meimei', local:'BSA Sul - Bloco Térreo (sala 41/10)'},
     {date:'2026-11-10', time:'10:00', type:'aula', title:'Distúrbio Ácido-Básico', prof:'Armando', local:'UCA - Sala Multiuso (Enfermaria, 1º andar)'},
-    {date:'2026-11-11', time:'10:00', type:'aula', title:'TCE', prof:'Karina', local:'BSA Sul - Bloco Térreo (sala 41/10)'},
-    {date:'2026-11-17', time:'10:00', type:'aula', title:'Urgências Dermatológicas', prof:'Danielle', local:'UCA - Sala Multiuso (Enfermaria, 1º andar)'},
+    {date:'2026-11-11', time:'10:00', type:'aula', title:'Criança Gravemente Enferma', prof:'Felipe', local:'BSA Sul - Bloco Térreo (sala 41/10)'},
+    {date:'2026-11-17', time:'10:00', type:'aula', title:'Choque séptico', prof:'Meimei', local:'UCA - Sala Multiuso (Enfermaria, 1º andar)'},
     {date:'2026-11-18', time:'10:00', type:'aula', title:'Queimados', prof:'José Henrique', local:'BSA Sul - Bloco Térreo (sala 41/10)'},
-    {date:'2026-11-24', type:'entrega', title:'Prazo final — vídeos atividade de extensão'},
     {date:'2026-11-24', time:'10:00', type:'aula', title:'Cefaleia', prof:'Jaene Amoras', local:'UCA - Sala Multiuso (Enfermaria, 1º andar)'},
-    {date:'2026-11-25', time:'10:00', type:'aula', title:'Emergências Hematológicas', prof:'Karina', local:'BSA Sul - Bloco Térreo (sala 41/10)'},
+    {date:'2026-11-25', time:'10:00', type:'aula', title:'Simulado geral (não vale nota)', prof:'Meimei', local:'BSA Sul - Bloco Térreo (sala 41/10)'},
     {date:'2026-12-01', time:'10:00', type:'prova', title:'PROVA FINAL', assessmentId:'av2', prof:'Cássia', local:'UCA - Sala Multiuso (Enfermaria, 1º andar)'},
-    {date:'2026-12-02', time:'10:00', type:'aula', title:'Apresentação dos vídeos — atividade de extensão', prof:'Cássia e Meimei', local:'BSA Sul - Bloco Térreo (sala 41/10)'},
+    {date:'2026-12-02', time:'10:00', type:'aula', title:'Vídeos (diversos)', prof:'Cássia e Meimei', local:'BSA Sul - Bloco Térreo (sala 41/10)'},
     {date:'2026-12-08', time:'10:00', type:'aula', title:'Feedback / Encerramento', prof:'Cássia e Meimei', local:'UCA - Sala Multiuso (Enfermaria, 1º andar)'}
   ]
 },

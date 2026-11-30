@@ -49,6 +49,31 @@ function faltaEventsFor(d) {
   return all;
 }
 
+// Migração única das faltas de UE-PED para o cronograma final (atualizado em 04/11):
+// 22 e 23/09 viraram SEMUNI (sem aula), Intoxicações passou de 29/10 para 28/10 e
+// entrou uma aula nova em 04/11. Como a chave da falta inclui a posição do evento na
+// lista, as faltas já marcadas são reapontadas para o mesmo dia de aula.
+function migrateUepedFaltasFinal() {
+  const mig = userSettings.faltasMigr || (userSettings.faltasMigr = {});
+  if (mig.uepedFinal) return false;
+  mig.uepedFinal = true;
+  const abs = userSettings.absences && userSettings.absences.ueped;
+  if (!abs) return true;
+  const out = {};
+  Object.keys(abs).forEach(k => {
+    const m = /^(\d{4}-\d{2}-\d{2})_(\w+)_(\d+)$/.exec(k);
+    if (!m) { out[k] = abs[k]; return; }
+    let [, date, time, idx] = m; idx = +idx;
+    if (date === '2026-09-22' || date === '2026-09-23') return;   // SEMUNI: não houve aula
+    if (date > '2026-09-23' && date <= '2026-11-03') idx -= 2;
+    else if (date > '2026-11-03') idx -= 1;
+    if (date === '2026-10-29') date = '2026-10-28';
+    out[`${date}_${time}_${idx}`] = abs[k];
+  });
+  userSettings.absences.ueped = out;
+  return true;
+}
+
 function updateUepedTurma(val) { userSettings.uepedTurma = val || null; scheduleSave(); renderAll(); }
 
 function renderUepedTurmaPicker() {

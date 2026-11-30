@@ -199,6 +199,7 @@ async function loadFromFirestore() {
       userDisciplines = data.userDisciplines || buildInitialData();
       userGrades = data.userGrades || { si: '' };
       userSettings = data.userSettings || {};
+      if (typeof migrateUepedFaltasFinal === 'function' && migrateUepedFaltasFinal()) setTimeout(() => scheduleSave(), 0);
 
       // Reaplica os metadados oficiais (pesos/conteúdo) das disciplinas padrão.
       // O conteúdo (sections) é MESCLADO, não substituído: os tópicos vêm sempre
