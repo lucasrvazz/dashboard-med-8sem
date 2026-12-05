@@ -328,18 +328,25 @@ const TEMPLATE_DISCIPLINES = [
   bankSubjects: ["ortop", "oftalmo"],
   // Tópicos renomeados/fundidos (nome antigo → nome atual): o progresso marcado no nome
   // antigo passa para o novo (ver mergeSections em js/firebase.js).
+  sectionsOrderVersion: 'provas-anestesio-orl-1',
   itemAliases: {
     'Exame oftalmológico normal e ametropias': 'Exame oftalmológico, refração e ametropias',
     'Diagnóstico diferencial de olho vermelho': 'Olho vermelho, trauma ocular e queimaduras',
     'Plástica ocular': 'Estrabismo, ambliopia, pálpebra e órbita',
     'Estrabismo': 'Estrabismo, ambliopia, pálpebra e órbita',
-    'Doenças sistêmicas e olho': 'Retinopatia diabética e hipertensiva'
+    'Doenças sistêmicas e olho': 'Retinopatia diabética e hipertensiva',
+    'Anestesia geral': 'Anestesia geral inalatória',
+    'Rinossinusites agudas e crônicas — complicações e tratamento': 'Rinossinusites e suas complicações',
+    'Indicações operatórias das doenças do anel linfático de Waldeyer': 'Doenças clínicas e operatórias do anel linfático de Waldeyer',
+    'Produção da voz e da fala humana — disfonias e tratamentos': 'Produção humana da voz; doenças que causam disfonia',
+    'Principais doenças tumorais em ORL (câncer de cavidade oral e laringe)': 'Doenças tumorais em ORL; tumores da boca e laringe',
+    'Principais afecções das glândulas salivares': 'Afecções das glândulas salivares'
   },
   sections: [
     { title: 'Ortopedia', bank: {"s": "ortop", "t": {"Conceitos básicos de ortopedia / investigação diagnóstica em ortopedia": "1", "Traumatologia: fraturas — classificação, aspectos clínicos e consolidação": "2", "Lesões traumáticas fundamentais: contusões, entorses, fraturas, luxações, lesões musculares e tendinopatias": "3", "Infecções osteoarticulares: osteomielite, artrite séptica, tuberculose": "4", "Lombalgias mecânicas, lombociatalgias": "5", "Osteoartroses": "6"}}, items: ['Conceitos básicos de ortopedia / investigação diagnóstica em ortopedia','Traumatologia: fraturas — classificação, aspectos clínicos e consolidação','Lesões traumáticas fundamentais: contusões, entorses, fraturas, luxações, lesões musculares e tendinopatias','Infecções osteoarticulares: osteomielite, artrite séptica, tuberculose','Lombalgias mecânicas, lombociatalgias','Osteoartroses'] },
-    { title: 'Anestesiologia', items: ['Avaliação e preparo pré-anestésico','Via aérea e ventilação','Anestesia geral','Anestesia regional','Complicações em anestesia','Dor: neurofisiologia e aspectos clínicos'] },
+    { title: 'Anestesiologia', items: ['Avaliação e preparo pré-anestésico','Via aérea e ventilação','Anestesia regional','Dor: neurofisiologia e aspectos clínicos','Anestesia geral inalatória','Anestesia geral venosa'] },
     { title: 'Oftalmologia', bank: {"s": "oftalmo", "t": {"Exame oftalmológico, refração e ametropias": "1", "Olho vermelho, trauma ocular e queimaduras": "2", "Catarata": "3", "Glaucoma": "4", "Estrabismo, ambliopia, pálpebra e órbita": "5", "Retinopatia diabética e hipertensiva": "6"}}, items: ['Exame oftalmológico, refração e ametropias','Olho vermelho, trauma ocular e queimaduras','Catarata','Glaucoma','Estrabismo, ambliopia, pálpebra e órbita','Retinopatia diabética e hipertensiva'] },
-    { title: 'Otorrinolaringologia', items: ['Anatomo-fisiologia do órgão vestíbulo-coclear, cavidade nasal/seios paranasais, cavidade oral, faringe/laringe e pescoço','Otites e suas complicações — tratamento','Rinossinusites agudas e crônicas — complicações e tratamento','Indicações operatórias das doenças do anel linfático de Waldeyer','Produção da voz e da fala humana — disfonias e tratamentos','Principais doenças tumorais em ORL (câncer de cavidade oral e laringe)','Urgências e emergências em ORL: epistaxe, paralisia facial periférica, surdez súbita','Principais afecções das glândulas salivares'] }
+    { title: 'Otorrinolaringologia', items: ['Otites e suas complicações — tratamento','Rinossinusites e suas complicações','Doenças clínicas e operatórias do anel linfático de Waldeyer','Produção humana da voz; doenças que causam disfonia','Doenças tumorais em ORL; tumores da boca e laringe','Afecções das glândulas salivares'] }
   ],
   // Horário fixo semanal: Segunda-feira, blocos teóricos 11h-11:50h e 13h-13:50h — mais os
   // blocos práticos 8h-10h (anestesia/ortopedia) e 14h-16h (otorrino/oftalmo) da grade oficial,
