@@ -26,7 +26,7 @@ function buildWeeklyPlaceholderSchedule(startISO, endISO, dow, time, skipISO, la
 // Estados do checklist de revisão (usados também pelo app.js)
 // Banco de Questões (artifact). Aceita #<matéria> e #<matéria>-tema-<n> (sem barra: a página do claude.ai descarta # com barra).
 const QUESTION_BANK_URL = 'https://claude.ai/artifact/CxwBbfcRqTcssngwsrYG1V';
-const QUESTION_BANK_NAMES = { ped2: 'Pediatria 2', sfc5: 'SFC 5', ortop: 'Ortopedia', oftalmo: 'Oftalmologia', ueped: 'UE PED', ue4: 'UE4 · Cirurgia' };
+const QUESTION_BANK_NAMES = { ped2: 'Pediatria 2', sfc5: 'SFC 5', ortop: 'Ortopedia', oftalmo: 'Oftalmologia', anestesio: 'Anestesiologia', otorrino: 'Otorrino', ueped: 'UE PED', ue4: 'UE4 · Cirurgia' };
 function questionBankLink(subject, tema) { return QUESTION_BANK_URL + '#' + subject + (tema ? '-tema-' + tema : ''); }
 
 const REV_STATES = [
@@ -325,7 +325,7 @@ const TEMPLATE_DISCIPLINES = [
   // Títulos antigos (de antes da separação por especialidade) — trocados pelos atuais.
   legacySectionTitles: ['Prova Ortopedia/Oftalmologia', 'Prova de Anestesia', 'Prova de Otorrinolaringologia'],
   // Matérias desta disciplina no Banco de Questões (QUESTION_BANK_URL).
-  bankSubjects: ["ortop", "oftalmo"],
+  bankSubjects: ["ortop", "anestesio", "oftalmo", "otorrino"],
   // Tópicos renomeados/fundidos (nome antigo → nome atual): o progresso marcado no nome
   // antigo passa para o novo (ver mergeSections em js/firebase.js).
   sectionsOrderVersion: 'provas-anestesio-orl-1',
@@ -344,9 +344,9 @@ const TEMPLATE_DISCIPLINES = [
   },
   sections: [
     { title: 'Ortopedia', bank: {"s": "ortop", "t": {"Conceitos básicos de ortopedia / investigação diagnóstica em ortopedia": "1", "Traumatologia: fraturas — classificação, aspectos clínicos e consolidação": "2", "Lesões traumáticas fundamentais: contusões, entorses, fraturas, luxações, lesões musculares e tendinopatias": "3", "Infecções osteoarticulares: osteomielite, artrite séptica, tuberculose": "4", "Lombalgias mecânicas, lombociatalgias": "5", "Osteoartroses": "6"}}, items: ['Conceitos básicos de ortopedia / investigação diagnóstica em ortopedia','Traumatologia: fraturas — classificação, aspectos clínicos e consolidação','Lesões traumáticas fundamentais: contusões, entorses, fraturas, luxações, lesões musculares e tendinopatias','Infecções osteoarticulares: osteomielite, artrite séptica, tuberculose','Lombalgias mecânicas, lombociatalgias','Osteoartroses'] },
-    { title: 'Anestesiologia', items: ['Avaliação e preparo pré-anestésico','Via aérea e ventilação','Anestesia regional','Dor: neurofisiologia e aspectos clínicos','Anestesia geral inalatória','Anestesia geral venosa'] },
+    { title: 'Anestesiologia', bank: {"s": "anestesio", "t": {"Avaliação e preparo pré-anestésico": "1", "Via aérea e ventilação": "2", "Anestesia regional": "3", "Dor: neurofisiologia e aspectos clínicos": "4", "Anestesia geral inalatória": "5", "Anestesia geral venosa": "6"}}, items: ['Avaliação e preparo pré-anestésico','Via aérea e ventilação','Anestesia regional','Dor: neurofisiologia e aspectos clínicos','Anestesia geral inalatória','Anestesia geral venosa'] },
     { title: 'Oftalmologia', bank: {"s": "oftalmo", "t": {"Exame oftalmológico, refração e ametropias": "1", "Olho vermelho, trauma ocular e queimaduras": "2", "Catarata": "3", "Glaucoma": "4", "Estrabismo, ambliopia, pálpebra e órbita": "5", "Retinopatia diabética e hipertensiva": "6"}}, items: ['Exame oftalmológico, refração e ametropias','Olho vermelho, trauma ocular e queimaduras','Catarata','Glaucoma','Estrabismo, ambliopia, pálpebra e órbita','Retinopatia diabética e hipertensiva'] },
-    { title: 'Otorrinolaringologia', items: ['Otites e suas complicações — tratamento','Rinossinusites e suas complicações','Doenças clínicas e operatórias do anel linfático de Waldeyer','Produção humana da voz; doenças que causam disfonia','Doenças tumorais em ORL; tumores da boca e laringe','Afecções das glândulas salivares'] }
+    { title: 'Otorrinolaringologia', bank: {"s": "otorrino", "t": {"Otites e suas complicações — tratamento": "1", "Rinossinusites e suas complicações": "2", "Doenças clínicas e operatórias do anel linfático de Waldeyer": "3", "Produção humana da voz; doenças que causam disfonia": "4", "Doenças tumorais em ORL; tumores da boca e laringe": "5", "Afecções das glândulas salivares": "6"}}, items: ['Otites e suas complicações — tratamento','Rinossinusites e suas complicações','Doenças clínicas e operatórias do anel linfático de Waldeyer','Produção humana da voz; doenças que causam disfonia','Doenças tumorais em ORL; tumores da boca e laringe','Afecções das glândulas salivares'] }
   ],
   // Horário fixo semanal: Segunda-feira, blocos teóricos 11h-11:50h e 13h-13:50h — mais os
   // blocos práticos 8h-10h (anestesia/ortopedia) e 14h-16h (otorrino/oftalmo) da grade oficial,
