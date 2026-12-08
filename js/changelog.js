@@ -8,6 +8,7 @@ const CHANGELOG_GROUPS = [
   {
     date: 'Mais recente',
     items: [
+      { emoji: '🤝', title: 'Prova 3 de SFC 5 ligada ao Banco de Questões', desc: 'Os 6 temas da Prova 3 (Disúria, Ansiedade e Reforma Psiquiátrica, Depressão e ideação suicida, Diarreia, Álcool e Dor torácica) ganharam o botão "📝 Questões", que abre direto no tema certo.' },
       { emoji: '📝', title: 'Anestesio e Otorrino ligados ao Banco de Questões', desc: 'Os 6 temas de Anestesiologia e os 6 de Otorrinolaringologia (Cirurgia 2) ganharam o botão "📝 Questões", que abre direto no tema certo.' },
       { emoji: '💉', title: 'Conteúdo das provas de Anestesio e Otorrino atualizado', desc: 'Cirurgia 2, provas de 07/12. Anestesiologia: Avaliação e preparo pré-anestésico, Via aérea e ventilação, Anestesia regional, Dor, Anestesia geral inalatória e Anestesia geral venosa. Otorrino: Otites, Rinossinusites, Anel linfático de Waldeyer, Voz e disfonia, Tumores de boca e laringe e Glândulas salivares.' },
       { emoji: '📝', title: 'Mais conteúdo ligado ao Banco de Questões', desc: 'Os 10 temas da Prova Parcial de Adolescente (Ped 2) e os 21 temas de UE-PED (1ª e 2ª Avaliação) ganharam o botão "📝 Questões", que abre direto no tema certo do banco. A aba Conteúdo de UE-PED também ganhou o link para o banco.' },

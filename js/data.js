@@ -26,7 +26,7 @@ function buildWeeklyPlaceholderSchedule(startISO, endISO, dow, time, skipISO, la
 // Estados do checklist de revisão (usados também pelo app.js)
 // Banco de Questões (artifact). Aceita #<matéria> e #<matéria>-tema-<n> (sem barra: a página do claude.ai descarta # com barra).
 const QUESTION_BANK_URL = 'https://claude.ai/artifact/CxwBbfcRqTcssngwsrYG1V';
-const QUESTION_BANK_NAMES = { ped2: 'Pediatria 2', sfc5: 'SFC 5', ortop: 'Ortopedia', oftalmo: 'Oftalmologia', anestesio: 'Anestesiologia', otorrino: 'Otorrino', ueped: 'UE PED', ue4: 'UE4 · Cirurgia' };
+const QUESTION_BANK_NAMES = { ped2: 'Pediatria 2', sfc5: 'SFC 5 · Prova 2', sfc3: 'SFC 5 · Prova 3', ortop: 'Ortopedia', oftalmo: 'Oftalmologia', anestesio: 'Anestesiologia', otorrino: 'Otorrino', ueped: 'UE PED', ue4: 'UE4 · Cirurgia' };
 function questionBankLink(subject, tema) { return QUESTION_BANK_URL + '#' + subject + (tema ? '-tema-' + tema : ''); }
 
 const REV_STATES = [
@@ -135,11 +135,11 @@ const TEMPLATE_DISCIPLINES = [
   // Seções que já existiram e foram retiradas — some também para quem já tinha salvo.
   removedSections: ['Queixas clínicas prevalentes na APS', 'Urgência e emergência na APS'],
   // Matérias desta disciplina no Banco de Questões (QUESTION_BANK_URL).
-  bankSubjects: ["sfc5"],
+  bankSubjects: ["sfc5", "sfc3"],
   sections: [
     { title: 'Antes da Avaliação Teórica 1 (até 09/09)', items: ['Rede de Urgência e Emergência','Acolhimento e Classificação de Risco na APS','Queimadura, choque e anafilaxia','HAS e DM descompensados','Dor abdominal','Acidentes com animais peçonhentos'] },
     { title: 'Antes da Avaliação Teórica 2 (até 25/11)', bank: {"s": "sfc5", "t": {"Tontura": "1", "Dor lombar": "2", "Tosse": "3", "Dispneia": "4", "Mordeduras: profilaxia da raiva e do tétano": "5", "Abordagem da violência na APS": "6", "Cefaleia": "7"}}, items: ['Tontura','Dor lombar','Tosse','Dispneia','Mordeduras: profilaxia da raiva e do tétano','Abordagem da violência na APS','Cefaleia'] },
-    { title: 'Antes da Avaliação Teórica 3 (até 09/12)', items: ['Disúria','Ansiedade e Reforma Psiquiátrica','Depressão e ideação suicida','Diarreia','Álcool, dependência e abstinência','Dor torácica'] }
+    { title: 'Antes da Avaliação Teórica 3 (até 09/12)', bank: {"s": "sfc3", "t": {"Disúria": "1", "Ansiedade e Reforma Psiquiátrica": "2", "Depressão e ideação suicida": "3", "Diarreia": "4", "Álcool, dependência e abstinência": "5", "Dor torácica": "6"}}, items: ['Disúria','Ansiedade e Reforma Psiquiátrica','Depressão e ideação suicida','Diarreia','Álcool, dependência e abstinência','Dor torácica'] }
   ],
   // Horário fixo semanal: Quarta-feira, 13h às 17h.
   schedule: [
